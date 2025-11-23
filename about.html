@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Адресът на историята - За Нас</title>
+	<meta name="description" content="Относно проекта „Адресът на историята“.">
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏛️</text></svg>">
+	<script>
+		// Apply theme immediately to prevent flash
+		(function() {
+			try {
+				var stored = localStorage.getItem('theme-preference');
+				if (stored === 'system') stored = 'dark';
+				var theme = (stored === 'dark' || stored === 'light') ? stored : 'dark';
+				document.documentElement.setAttribute('data-theme', theme);
+			} catch(e) {}
+		})();
+	</script>
+	<link rel="stylesheet" href="assets/css/styles.css">
+	<script defer src="assets/js/theme.js"></script>
+	<script defer src="assets/js/transitions.js"></script>
+</head>
+<body>
+	<header class="site-header">
+		<a class="logo-link" href="index.html">
+        <img src="assets/img/HistAdrLogo.png" alt="Адресът на историята" class="header-logo">
+        <span class="logo-text">Адресът на историята</span>
+    </a>
+		<nav class="nav">
+			<a href="index.html">Начало</a>
+			<a href="map.html">Карта</a>
+			<a href="addresses.html">Домове</a>
+			<a href="about.html">За Нас</a>
+		</nav>
+		<button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode"></button>
+	</header>
+
+	<main class="container">
+		<h1 class="page-title gradient-text">📖 За „Адресът на историята“</h1>
+		<div style="max-width: 800px; margin: 0 auto;">
+			<p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+				Добре дошли в „Адресът на историята“, дигитален архив, съхраняващ историите и местоположенията на легендарни домове и дейци от цяла България . 
+			
+			<h2 style="color: var(--accent-strong); margin-top: 2rem; margin-bottom: 1rem;"> Нашата Мисия</h2>
+			<p style="line-height: 1.8; margin-bottom: 2rem;">
+				Ние сме група ученици от Първа английска езикова гимназия, обединени от любовта към България и желанието да съхраним спомена за нашите забележителни личности. Нашият проект цели да документира адресите на домовете на хора, които с делата, таланта и идеите си са оставили следа в българската история и култура.
+
+С този сайт искаме не само да запазим паметта за великите българи, но и да вдъхновим нашите връстници да се гордеят със своето наследство и да се стремят към лични постижения. Вярваме, че знанието за миналото и за хората, които са изградили страната ни, е основа за силна и осъзната нация.
+
+Проектът ни е изграден върху ученическа инициатива, любопитство и страст към историята. Всеки адрес, всяка история, която публикуваме, е малък мост между миналото и настоящето, напомнящ ни, че всеки от нас може да допринесе за бъдещето на България.
+
+Присъединете се към нас в това пътуване из живота и домовете на българските личности – за да помним, да се гордеем и да се вдъхновяваме.
+			</p>
+			
+			<h2 style="color: var(--accent-strong); margin-top: 2rem; margin-bottom: 1rem;">✨ Нашите партньори</h2>
+			<ul style="line-height: 2; margin-bottom: 2rem;">
+				<li><strong>1.</strong> - Предстой! </li>
+			</ul>
+			
+			<h2 style="color: var(--accent-strong); margin-top: 2rem; margin-bottom: 1rem;">📧 Contact</h2>
+			<p style="line-height: 1.8;">
+				Имате адрес, който да предложите, или информация, която да споделите? Изпратете ни имейл на <a href="mailto:info@historichomes.com" style="color: var(--link); text-decoration: underline;">info@historichomes.com</a>
+			</p>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<p>© <span id="year"></span> Адресът на историята</p>
+	</footer>
+
+	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+

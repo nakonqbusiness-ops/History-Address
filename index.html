@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Адресът на историята - Начало</title>
+	<meta name="description" content="Browse historic addresses with photos, bios, addresses, and map.">
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏛️</text></svg>">
+	<script>
+		// Apply theme immediately to prevent flash
+		(function() {
+			try {
+				var stored = localStorage.getItem('theme-preference');
+				if (stored === 'system') stored = 'dark';
+				var theme = (stored === 'dark' || stored === 'light') ? stored : 'dark';
+				document.documentElement.setAttribute('data-theme', theme);
+			} catch(e) {}
+		})();
+	</script>
+	<link rel="stylesheet" href="assets/css/styles.css">
+	<script defer src="assets/js/theme.js"></script>
+	<script defer src="assets/js/transitions.js"></script>
+</head>
+<body>
+	<header class="site-header">
+		<a class="logo-link" href="index.html">
+        <img src="assets/img/HistAdrLogo.png" alt="Адресът на историята" class="header-logo">
+        <span class="logo-text">Адресът на историята</span>
+    </a>
+		<nav class="nav">
+			<a href="index.html">Начало</a>
+			<a href="map.html">Карта</a>
+			<a href="addresses.html">Домове</a>
+			<a href="about.html">За Нас</a>
+		</nav>
+		<button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode"></button>
+	</header>
+
+	<main class="container">
+		<section class="hero">
+			<h1 class="gradient-text">Адресът на историята</h1>
+			<p>Това е дигитален каталог на домовете, в които са живели значими български личности.
+Сайтът събира на едно място адреси, снимки и кратка информация за хора, оставили следа в културата, науката, политиката и обществения живот.</p>
+			<div class="stats" id="stats">📚 Брой въведени адреси...</div>
+		</section>
+
+		<section class="quick-links">
+			<a class="card" href="addresses.html">
+				<h2>🏠 Списък на адресите</h2>
+				<p>Прегледайте списъка с обектите, отворете страниците им и научете повече за личностите и местата, които са обитавали.</p>
+			</a>
+			<a class="card" href="map.html">
+				<h2>🗺️ Карта</h2>
+				<p>На картата ще намерите всички въведени адреси, отбелязани според местоположението им.
+Всеки маркер води към отделна страница с подробна информация.</p>
+			</a>
+			<a class="card" href="about.html">
+				<h2>📖 За Нас</h2>
+				<p>Открийте нашата мисия за опазване на архитектурното наследство и научете за проекта „Исторически адреси“.</p>
+			</a>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<p>© <span id="year"></span> Адресът на историята</p>
+	</footer>
+
+	<script>
+		(function() {
+			var stats = document.getElementById('stats');
+			// Fetch home count from API
+			var apiBase = window.location.protocol === 'file:' ? 'http://localhost:3000' : window.location.origin;
+			fetch(apiBase + '/api/homes')
+				.then(function(res){ return res.json(); })
+				.then(function(data){
+					var count = data.filter(function(p){ return p.published; }).length;
+					if (stats) { stats.textContent = '📚 ' + count + ' addresses archived'; }
+				})
+				.catch(function(err){
+					console.error('Error loading homes:', err);
+					if (stats) { stats.textContent = '📚 Historic homes collection'; }
+				});
+			document.getElementById('year').textContent = new Date().getFullYear();
+		})();
+	</script>
+</body>
+</html>
